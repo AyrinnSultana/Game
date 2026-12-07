@@ -1,4 +1,4 @@
-// Fehime Hoca’nın Bir Yılı — oynanabilir anı oyunu (prosedürel canvas)
+// Fehime Hoca’yla 2026 anıları — oynanabilir anı oyunu (prosedürel canvas)
 const canvas = document.getElementById('c');
 const ctx = canvas.getContext('2d');
 const $ = (id) => document.getElementById(id);
@@ -77,16 +77,16 @@ const SCENES = [
   { id: 'home', badge: '07:30', title: "Antalya'daki Ev", hint: 'Gardıroba yürüyün, kahveyi için, Ares’i sevin', icon: '☀️', cap: 'Antalya sabahı... Zarif şalı ve sıcak kahvesiyle güne hazır.' },
   { id: 'driving', badge: '08:00', title: 'Antalya Sahil Yolu (Volkswagen)', hint: 'Parmağınızla sürün, yoldaki öğrencileri alın', icon: '🚗', cap: 'Beydağları ve palmiyeler eşliğinde Volkswagen ile yurda doğru...', drive: true },
   { id: 'entrance', badge: '08:30', title: 'TDV Antalya Kız Yurdu — Giriş', hint: 'Parmak izi okuyucuya yürüyün', icon: '👆', cap: 'Parmak izi okuyucu: "Hoş geldiniz Fehime Hocam!"' },
-  { id: 'corridor', badge: '08:45', title: 'Yurt Koridoru & Asansör', hint: 'Öğrencilerin yanına gidip günaydınlaşın', icon: '😊', cap: '"Günaydın Hocam!" — Tek bir gülümsemesi tüm koridoru aydınlatıyor.' },
-  { id: 'yemekhane', badge: '09:00', title: 'Yemekhane', hint: 'Sağ üstteki Ayrin’e yürüyün', icon: '🥐', cap: 'Sağ üst köşeden Ayrin el sallıyor: "Günaydın Hocam!" — "Afiyet olsun güzelim!"' },
+  { id: 'corridor', badge: '08:45', title: 'Yurt Koridoru & Asansör', hint: 'Öğrencilerin yanına gidip günaydınlaşın', icon: '😊', cap: '"Günaydın Hocam!" — .' },
+  { id: 'yemekhane', badge: '09:00', title: 'Yemekhane', hint: 'Sağ üstteki Ayrin’e yürüyün', icon: '🥐', cap: 'Sağ üst köşeden Ayrin el sallıyor: "Günaydın Hocam!" — "Afiyet olsun kuzum!"' },
   { id: 'office', badge: '10:30', title: 'Müdire Odası — Fehime Hoca', hint: 'Odadaki detayları keşfedin', icon: '🏛️', cap: 'Sokrates, dalış paletleri, okçuluk yayı, kamp feneri ve Türk kahvesi...' },
   { id: 'jan_piano', badge: '15 Ocak 2026', title: 'Piyano & Şarkılar', hint: 'Piyanoya gidip tuşlara dokunun', icon: '🎹', cap: 'Piyano tuşları ve birlikte söylenen şarkılar...', cal: 'Piyano & Şarkılar 🎹' },
   { id: 'feb1_kepez', badge: '1 Şubat 2026', title: "Kepez'de Sağanak Yağmur", hint: 'Yağmurda dikkatle sürün, öğrencileri alın', icon: '🌧️', cap: "Kepez'de sağanak yağmur; direksiyonda güven veren sakinlik.", cal: "Kepez'de Sağanak Yağmur 🌧️", drive: true, rain: true },
-  { id: 'feb4_cinema', badge: '4 Şubat 2026', title: 'Sinema Salonu', hint: 'Koltuğa oturun ve perdeye dokunun', icon: '🎬', cap: 'Karanlık salonda durdurulamayan kahkahalar...', cal: 'Sinema Salonu 🎬' },
+  { id: 'feb4_cinema', badge: '4 Şubat 2026', title: 'Sinema Salonu', hint: 'Koltuğa oturun ve perdeye dokunun', icon: '🎬', cap: 'Salonda Greenland film izlerken durdurulamayan kahkahalar...', cal: 'Sinema Salonu 🎬' },
   { id: 'apr5_waterfall', badge: '5 Nisan 2026', title: 'Dağlar ve Şelaleler', hint: 'Şelaleye ve piknik örtüsüne yürüyün', icon: '🏞️', cap: 'Şelale serinliği ve doğada yenilenen ruhlar.', cal: 'Dağlar ve Şelaleler 🏞️' },
   { id: 'apr29_competition', badge: '29 Nisan 2026', title: 'Yarışma Sahnesi', hint: 'Sahneye yaklaşıp alkışlayın', icon: '🏆', cap: 'Sahnede sunum heyecanı, tribünde gururla alkışlayan o bakış ve zafer!', cal: 'Yarışma Sahnesi 🏆' },
   { id: 'jun18_kaleici', badge: '18 Haziran 2026', title: 'Kaleiçi & Bir Kase Kiraz', hint: 'Kiraz kasesini Ayrin’e uzatın', icon: '🍒', cap: 'Kaleiçi taş sokakları, ailesi ve tam önüne konulan bir kase kırmızı kiraz...', cal: 'Kaleiçi & Bir Kase Kiraz 🍒' },
-  { id: 'oct20_akdeniz', badge: '20 Ekim 2026', title: 'Akdeniz Üni & Mikail Hoca', hint: 'Mikail Hoca ve tost masasına gidin', icon: '🏹', cap: 'Akdeniz Üniversitesi kulüpleri, uzun boylu Mikail Hoca ve sıcak tost ikramı.', cal: 'Akdeniz Üniversitesi & Mikail Hoca 🏹' },
+  { id: 'oct20_akdeniz', badge: '20 Ekim 2026', title: 'Akdeniz Üni Topluluk GÜNLERI', hint: 'Mikail Hoca ve tost masasına gidin', icon: '🏹', cap: 'Akdeniz Üniversitesi toplulul günleri, Mikail Hoca ve sıcak tost ikramı.', cal: 'Akdeniz Üniversitesi & Mikail Hoca 🏹' },
   { id: 'always_coffee', badge: 'Her Zaman', title: 'Ofiste İki Fincan Kahve', hint: 'Köpüklü kahveye dokunun', icon: '☕', cap: 'İki fincan bol köpüklü kahve, kırk yıllık hatır.', cal: 'Öğleden Sonra Kahvesi ☕', dateText: 'Her Zaman' },
   { id: 'always_talk', badge: 'Her Zaman', title: 'Dertleşmek & Sabır', hint: 'Ayrin’in yanına gidin', icon: '💬', cap: 'Sabırla dinlenen dertler, hafifleyen kalpler...', cal: 'Dertleşmek & Rehberlik 💬', dateText: 'Her Zaman' },
   { id: 'sometimes_walk', badge: 'Bazen', title: 'Kısa Bir Nefes', hint: 'Sahilde yürüyün, deniz kabuklarını toplayın', icon: '🌊', cap: 'Sıkılınca Konyaaltı sahilinde alınan derin bir nefes.', cal: 'Konyaaltı Sahil Yürüyüşü 🌊', dateText: 'Bazen' },
@@ -103,7 +103,7 @@ function spotsFor(id) {
     ],
     entrance: [{ x: 540, fy: 0.1, label: 'Parmak İzi Okut', act: () => { flags.scanned = true; pop('Hoş geldiniz! ✓'); } }],
     corridor: [{ x: 420, fy: 0.3, label: 'Günaydın Kızlar! ❤️', act: () => { flags.greeted = true; pop('Günaydın Hocam!'); } }],
-    yemekhane: [{ x: 600, fy: 0.05, label: 'Afiyet Olsun Ayrin! ☕', act: () => { flags.ayrin = true; pop('Afiyet olsun güzelim!'); } }],
+    yemekhane: [{ x: 600, fy: 0.05, label: 'Afiyet Olsun Ayrin! ☕', act: () => { flags.ayrin = true; pop('Afiyet olsun kuzum!'); } }],
     office: [
       { x: 130, fy: 0.0, label: 'Sokrates 🏛️', act: () => pop('“Bildiğim tek şey...”') },
       { x: 360, fy: 0.0, label: 'Okçuluk Yayı 🏹', act: () => pop('🎯 Tam isabet!') },
