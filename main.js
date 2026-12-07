@@ -105,7 +105,7 @@ function spotsFor(id) {
     corridor: [{ x: 420, fy: 0.3, label: 'Günaydın Kızlar! ❤️', act: () => { flags.greeted = true; pop('Günaydın Hocam!'); } }],
     yemekhane: [{ x: 600, fy: 0.05, label: 'Afiyet Olsun Ayrin! ☕', act: () => { flags.ayrin = true; pop('Afiyet olsun kuzum!'); } }],
     office: [
-      { x: 130, fy: 0.0, label: 'Sokrates 🏛️', act: () => pop('“Bildiğim tek şey...”') },
+      { x: 130, fy: 0.0, label: 'Sokrates 🏛️', act: () => pop('“Sorgulanmamış hayat yaşanmaya değmez”') },
       { x: 360, fy: 0.0, label: 'Okçuluk Yayı 🏹', act: () => pop('🎯 Tam isabet!') },
       { x: 590, fy: 0.0, label: 'Dalış & Kamp 🤿', act: () => pop('🤿⛺ Maceralar!') }
     ],
