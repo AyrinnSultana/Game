@@ -112,7 +112,7 @@ function spotsFor(id) {
     jan_piano: [{ x: 360, fy: 0.05, label: 'Nota Çal 🎵', act: pianoNote }],
     feb4_cinema: [{ x: 360, fy: 0.4, label: 'Kahkaha At 😂', act: () => { flags.laugh = 3; pop('😂😂😂'); } }],
     apr5_waterfall: [
-      { x: 360, fy: 0.05, : 'Serinle 💦', act: () => pop('💦 Ferahlık!') },
+      { x: 360, fy: 0.05, label: 'Serinle 💦', act: () => pop('💦 Ferahlık!') },
       { x: 160, fy: 0.7, label: 'Piknik 🧺', act: () => pop('🧺 Afiyet!') }
     ],
     apr29_competition: [{ x: 360, fy: 0.3, label: 'Alkışla & Kupa 👏', act: () => { flags.won = true; pop('🏆 Zafer!'); } }],
