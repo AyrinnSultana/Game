@@ -617,7 +617,7 @@ function drawScene(id) {
     label('🥪 🥤 🥪', 480, ft + 195, 28);
     ayrin(330, fb - 60, 1);
     person(620, fb - 90, 1.9, '#0f766e', '#292524');
-    label('Mikail Hoca', 620, fb - 300, 16, '#0f766e');
+    label('', 620, fb - 300, 16, '#0f766e');
   } else if (id === 'sometimes_walk') {
     sky('#38bdf8', '#e0f2fe');
     mountains(ft - 70, '#0284c7', '#38bdf8');
